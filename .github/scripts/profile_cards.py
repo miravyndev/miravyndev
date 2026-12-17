@@ -2,9 +2,9 @@
 """Build the dark-theme SVG cards used by the miravyndev profile README.
 
 Everything here is drawn from scratch with the Python standard library. The
-GitHub REST API supplies the profile, repository and language numbers, and the
-GraphQL API supplies the contribution calendar that feeds the activity chart
-and the streak card. The SVGs are written to assets/ (or OUT_DIR).
+GitHub REST API supplies the profile and language numbers, and the GraphQL API
+supplies the contribution calendar that feeds the activity chart and the streak
+card. The SVGs are written to assets/ (or OUT_DIR).
 """
 
 from __future__ import annotations
@@ -13,7 +13,6 @@ import html
 import json
 import os
 import sys
-import textwrap
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -78,13 +77,6 @@ FALLBACK_COLORS = [
     "#C084FC",
     "#2DD4BF",
 ]
-
-PINNED_REPO = "derafsh"
-PINNED_BLURB = (
-    "A Windows desktop proxy client with five proxy engines behind one window: "
-    "a Flutter UI up front and a Rust engine room underneath."
-)
-PINNED_TAGS = ["Flutter UI", "Rust core", "Five proxy engines"]
 
 
 def esc(value: str) -> str:
@@ -223,12 +215,6 @@ def fetch_all():
     start = max(created, now - timedelta(days=364))
     contributions = fetch_contributions(start, now)
 
-    pinned = {}
-    try:
-        pinned = api(f"/repos/{LOGIN}/{PINNED_REPO}")
-    except (urllib.error.URLError, urllib.error.HTTPError) as exc:
-        print(f"pinned repo lookup skipped: {exc}", file=sys.stderr)
-
     return {
         "login": LOGIN,
         "name": user.get("name") or LOGIN,
@@ -239,11 +225,6 @@ def fetch_all():
         "languages": languages,
         "commits": contributions["commits"],
         "contrib": contributions,
-        "pinned": {
-            "full_name": pinned.get("full_name") or f"{LOGIN}/{PINNED_REPO}",
-            "stars": int(pinned.get("stargazers_count") or 0),
-            "forks": int(pinned.get("forks_count") or 0),
-        },
     }
 
 
@@ -592,57 +573,6 @@ def activity_svg(data) -> str:
     return svg_doc(width, height, "Contribution activity", "\n".join(parts))
 
 
-def repo_svg(data) -> str:
-    width, height = 880, 184
-    pinned = data.get("pinned") or {}
-    full_name = pinned.get("full_name") or f"{LOGIN}/{PINNED_REPO}"
-    blurb_lines = textwrap.wrap(PINNED_BLURB, width=108)[:2]
-
-    parts = [
-        f'  <text x="30" y="38" font-size="11.5" font-weight="700" '
-        f'letter-spacing="1.8" fill="{CYAN}">CURRENTLY BUILDING</text>',
-        f'  <text x="30" y="76" font-size="26" font-weight="800" fill="{TEXT}">'
-        f"{esc(full_name)}</text>",
-    ]
-    meta_bits = []
-    stars = int(pinned.get("stars") or 0)
-    forks = int(pinned.get("forks") or 0)
-    if stars:
-        meta_bits.append(f"{stars:,} star" + ("" if stars == 1 else "s"))
-    if forks:
-        meta_bits.append(f"{forks:,} fork" + ("" if forks == 1 else "s"))
-    if meta_bits:
-        parts.append(
-            f'  <text x="{width - 30}" y="40" text-anchor="end" font-size="13" '
-            f'fill="{MUTED}">{esc("  \u00b7  ".join(meta_bits))}</text>'
-        )
-
-    y = 104
-    for line in blurb_lines:
-        parts.append(
-            f'  <text x="30" y="{y}" font-size="13.5" fill="{BODY}">'
-            f"{esc(line)}</text>"
-        )
-        y += 22
-
-    pill_x = 30
-    pill_y = 140
-    for tag in PINNED_TAGS:
-        pill_w = 24 + len(tag) * 6.6
-        parts.append(
-            f'  <rect x="{pill_x:.1f}" y="{pill_y}" width="{pill_w:.1f}" '
-            f'height="26" rx="13" fill="{PANEL}" stroke="#30363D" '
-            'stroke-width="1"/>'
-        )
-        parts.append(
-            f'  <text x="{pill_x + pill_w / 2:.1f}" y="{pill_y + 17}" '
-            f'text-anchor="middle" font-size="12" fill="{BODY}">{esc(tag)}</text>'
-        )
-        pill_x += pill_w + 10
-
-    return svg_doc(width, height, f"{full_name} repository", "\n".join(parts))
-
-
 def divider_svg() -> str:
     return (
         '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="2" '
@@ -666,7 +596,6 @@ def render_all(data) -> dict:
         "streak.svg": streak_svg(data),
         "languages.svg": languages_svg(data),
         "activity.svg": activity_svg(data),
-        "repo.svg": repo_svg(data),
         "divider.svg": divider_svg(),
     }
 

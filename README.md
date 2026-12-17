@@ -2,7 +2,7 @@
 
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:6D28D9,50:2563EB,100:06B6D4&height=200&section=header&text=Mr.Amirbey&fontColor=ffffff&fontSize=56&animation=fadeIn&fontAlignY=50&desc=Flutter%20%C2%B7%20Dart%20%C2%B7%20Rust%20%C2%B7%20C%2B%2B%20%C2%B7%20C%23&descAlignY=74&descSize=18" alt="Mr.Amirbey" />
 
-<a href="https://git.io/typing-svg"><img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=21&pause=1200&color=22D3EE&center=true&vCenter=true&width=660&lines=Windows+developer+and+gamer;I+like+building+things+that+feel+finished;Cinema%2C+deep+stories%2C+and+a+good+late-night+game" alt="typing" /></a>
+<a href="https://git.io/typing-svg"><img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=21&pause=1200&color=22D3EE&center=true&vCenter=true&width=660&lines=Windows+developer+and+gamer;I+like+building+things+that+feel+finished;Cinema%2C+deep+stories%2C+and+a+good+late-night+game;Fast+UIs%2C+small+binaries%2C+and+clean+configs" alt="typing" /></a>
 
 <br/>
 
@@ -20,7 +20,7 @@ I'm a Windows developer and a gamer, and I like building things that feel finish
 
 I write Python, Rust, C++, C#, JavaScript, TypeScript, Dart and Flutter, whichever one the problem asks for. I'm not fussy about the tool as long as the job gets done clean. Away from the keyboard, I spend my time on cinema and deep stories, the kind that hang around in your head a few days after the credits roll.
 
-You can reach me on Telegram at [@miravyndev](https://t.me/miravyndev) or on Instagram at [@miravyndev](https://instagram.com/miravyndev).
+If you want to talk shop about Flutter, Rust, desktop apps, or a good film, I'm easy to find. You can reach me on Telegram at [@miravyndev](https://t.me/miravyndev) or on Instagram at [@miravyndev](https://instagram.com/miravyndev).
 
 <div align="center">
 
