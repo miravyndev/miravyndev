@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:6D28D9,50:2563EB,100:06B6D4&height=200&section=header&text=Mr.Amirbey&fontColor=ffffff&fontSize=56&animation=fadeIn&fontAlignY=50&desc=Flutter%20%D7%97%20Dart%20%D7%97%20Rust%20%D7%97%20C%2B%2B%20%D7%97%20C%23&descAlignY=74&descSize=18" alt="header" />
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:6D28D9,50:2563EB,100:06B6D4&height=200&section=header&text=Mr.Amirbey&fontColor=ffffff&fontSize=56&animation=fadeIn&fontAlignY=50&desc=Flutter%20%C2%B7%20Dart%20%C2%B7%20Rust%20%C2%B7%20C%2B%2B%20%C2%B7%20C%23&descAlignY=74&descSize=18" alt="Mr.Amirbey" />
 
-<a href="https://git.io/typing-svg"><img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=21&pause=900&color=22D3EE&center=true&vCenter=true&width=640&lines=Flutter+%26+Dart+%C2%B7+Rust+%C2%B7+C%2B%2B+%C2%B7+C%23+%C2%B7+TypeScript;Windows+developer+and+gamer;In+love+with+cinema+and+deep+stories;Building+Derafsh+in+public" alt="typing" /></a>
+<a href="https://git.io/typing-svg"><img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=21&pause=1200&color=22D3EE&center=true&vCenter=true&width=660&lines=Windows+developer+and+gamer;I+like+building+things+that+feel+finished;Cinema%2C+deep+stories%2C+and+a+good+late-night+game;Building+Derafsh+in+public" alt="typing" /></a>
 
 <br/>
 
@@ -10,55 +10,52 @@
 <a href="https://instagram.com/miravyndev"><img src="https://img.shields.io/badge/Instagram-@miravyndev-E4405F?style=for-the-badge&logo=instagram&logoColor=white" alt="Instagram" /></a>
 <a href="https://github.com/miravyndev"><img src="https://img.shields.io/badge/GitHub-miravyndev-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" /></a>
 
-<img src="https://user-images.githubusercontent.com/74038190/212284100-561aa473-3905-4a80-b561-0d28506553ee.gif" width="100%" alt="divider" />
+<img src="https://raw.githubusercontent.com/miravyndev/miravyndev/main/assets/divider.svg" width="100%" alt="" />
 
 </div>
 
 ## About me
 
-Windows developer and gamer. I like building things that feel finished: fast UI, small binaries,
-clean configs, no clutter.
+I'm a Windows developer and a gamer, and I like building things that feel finished. To me that means a fast interface, a small binary, and a config file you can read without a translator. When something feels sluggish or cluttered, I'll take it apart and rebuild it until it sits right.
 
-I write **Python, Rust, C++, C#, JavaScript, TypeScript, Dart and Flutter** — whatever the problem
-asks for — and I spend my free time on **cinema and deep stories**.
+I write Python, Rust, C++, C#, JavaScript, TypeScript, Dart and Flutter, whichever one the problem asks for. I'm not fussy about the tool as long as the job gets done clean. Away from the keyboard, I spend my time on cinema and deep stories, the kind that hang around in your head a few days after the credits roll.
 
-- Currently building: [**Derafsh**](https://github.com/miravyndev/derafsh) — a Windows desktop proxy client that runs five proxy engines behind one window: Flutter UI, Rust engine room
-- Ask me about: Flutter, Rust, desktop apps, proxies, good films
-- Reach me: Telegram [@miravyndev](https://t.me/miravyndev) · Instagram [@miravyndev](https://instagram.com/miravyndev)
+These days I'm building [Derafsh](https://github.com/miravyndev/derafsh), a Windows desktop proxy client that keeps five proxy engines behind one window. The interface is Flutter and the engine room is Rust. It's the sort of project I would rather be building than talking about, so go and have a look.
+
+You can reach me on Telegram at [@miravyndev](https://t.me/miravyndev) or on Instagram at [@miravyndev](https://instagram.com/miravyndev).
 
 <div align="center">
 
 ### Stack
 
-<img src="https://skillicons.dev/icons?i=py,rust,cpp,cs,js,ts,dart,flutter,windows&perline=9" alt="stack" />
+<img src="https://skillicons.dev/icons?i=py,rust,cpp,cs,js,ts,dart,flutter,windows&perline=9" alt="Python, Rust, C++, C#, JavaScript, TypeScript, Dart, Flutter, Windows" />
 
-<img src="https://user-images.githubusercontent.com/74038190/212284100-561aa473-3905-4a80-b561-0d28506553ee.gif" width="100%" alt="divider" />
+<img src="https://raw.githubusercontent.com/miravyndev/miravyndev/main/assets/divider.svg" width="100%" alt="" />
 
 ### What I'm building
 
 <a href="https://github.com/miravyndev/derafsh">
-  <img src="https://github-readme-stats.vercel.app/api/pin/?username=miravyndev&repo=derafsh&theme=tokyonight&hide_border=true&bg_color=0D1117&title_color=22D3EE&icon_color=7C3AED&text_color=c9d1d9" alt="derafsh" />
+  <img src="https://raw.githubusercontent.com/miravyndev/miravyndev/main/assets/repo.svg" width="100%" alt="Derafsh" />
 </a>
 
-<img src="https://user-images.githubusercontent.com/74038190/212284100-561aa473-3905-4a80-b561-0d28506553ee.gif" width="100%" alt="divider" />
+<img src="https://raw.githubusercontent.com/miravyndev/miravyndev/main/assets/divider.svg" width="100%" alt="" />
 
 ### Activity
 
-<img src="https://github-readme-activity-graph.vercel.app/graph?username=miravyndev&bg_color=0D1117&color=22D3EE&line=7C3AED&point=22D3EE&area=true&hide_border=true" width="100%" alt="activity graph" />
+<img src="https://raw.githubusercontent.com/miravyndev/miravyndev/main/assets/activity.svg" width="100%" alt="Contribution activity" />
 
 ### Stats
 
-<img height="165" src="https://github-readme-stats.vercel.app/api?username=miravyndev&show_icons=true&theme=tokyonight&hide_border=true&bg_color=0D1117&title_color=22D3EE&icon_color=7C3AED&text_color=c9d1d9" alt="stats" />
-<img height="165" src="https://streak-stats.demolab.com?user=miravyndev&theme=tokyonight&hide_border=true&background=0D1117" alt="streak" />
+<img src="https://raw.githubusercontent.com/miravyndev/miravyndev/main/assets/stats.svg" width="100%" alt="GitHub stats" />
 
-<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=miravyndev&layout=compact&langs_count=8&theme=tokyonight&hide_border=true&bg_color=0D1117&title_color=22D3EE&text_color=c9d1d9" alt="languages" />
+<img src="https://raw.githubusercontent.com/miravyndev/miravyndev/main/assets/streak.svg" width="100%" alt="Contribution streak" />
+
+<img src="https://raw.githubusercontent.com/miravyndev/miravyndev/main/assets/languages.svg" width="100%" alt="Top languages" />
 
 ### Contribution snake
 
-<img src="https://raw.githubusercontent.com/miravyndev/miravyndev/output/snake.svg" alt="snake" />
+<img src="https://raw.githubusercontent.com/miravyndev/miravyndev/output/snake.svg" width="100%" alt="Contribution snake" />
 
-<img src="https://user-images.githubusercontent.com/74038190/212284100-561aa473-3905-4a80-b561-0d28506553ee.gif" width="100%" alt="divider" />
-
-<img src="https://komarev.com/ghpvc/?username=miravyndev&label=Profile%20views&color=7C3AED&style=for-the-badge" alt="views" />
+<img src="https://raw.githubusercontent.com/miravyndev/miravyndev/main/assets/divider.svg" width="100%" alt="" />
 
 </div>
