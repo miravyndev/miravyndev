@@ -2,7 +2,7 @@
 
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:6D28D9,50:2563EB,100:06B6D4&height=200&section=header&text=Mr.Amirbey&fontColor=ffffff&fontSize=56&animation=fadeIn&fontAlignY=50&desc=Flutter%20%C2%B7%20Dart%20%C2%B7%20Rust%20%C2%B7%20C%2B%2B%20%C2%B7%20C%23&descAlignY=74&descSize=18" alt="Mr.Amirbey" />
 
-<a href="https://git.io/typing-svg"><img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=21&pause=1200&color=22D3EE&center=true&vCenter=true&width=660&lines=Windows+developer+and+gamer;I+like+building+things+that+feel+finished;Cinema%2C+deep+stories%2C+and+a+good+late-night+game;Building+Derafsh+in+public" alt="typing" /></a>
+<a href="https://git.io/typing-svg"><img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=21&pause=1200&color=22D3EE&center=true&vCenter=true&width=660&lines=Windows+developer+and+gamer;I+like+building+things+that+feel+finished;Cinema%2C+deep+stories%2C+and+a+good+late-night+game" alt="typing" /></a>
 
 <br/>
 
@@ -20,8 +20,6 @@ I'm a Windows developer and a gamer, and I like building things that feel finish
 
 I write Python, Rust, C++, C#, JavaScript, TypeScript, Dart and Flutter, whichever one the problem asks for. I'm not fussy about the tool as long as the job gets done clean. Away from the keyboard, I spend my time on cinema and deep stories, the kind that hang around in your head a few days after the credits roll.
 
-These days I'm building [Derafsh](https://github.com/miravyndev/derafsh), a Windows desktop proxy client that keeps five proxy engines behind one window. The interface is Flutter and the engine room is Rust. It's the sort of project I would rather be building than talking about, so go and have a look.
-
 You can reach me on Telegram at [@miravyndev](https://t.me/miravyndev) or on Instagram at [@miravyndev](https://instagram.com/miravyndev).
 
 <div align="center">
@@ -29,14 +27,6 @@ You can reach me on Telegram at [@miravyndev](https://t.me/miravyndev) or on Ins
 ### Stack
 
 <img src="https://skillicons.dev/icons?i=py,rust,cpp,cs,js,ts,dart,flutter,windows&perline=9" alt="Python, Rust, C++, C#, JavaScript, TypeScript, Dart, Flutter, Windows" />
-
-<img src="https://raw.githubusercontent.com/miravyndev/miravyndev/main/assets/divider.svg" width="100%" alt="" />
-
-### What I'm building
-
-<a href="https://github.com/miravyndev/derafsh">
-  <img src="https://raw.githubusercontent.com/miravyndev/miravyndev/main/assets/repo.svg" width="100%" alt="Derafsh" />
-</a>
 
 <img src="https://raw.githubusercontent.com/miravyndev/miravyndev/main/assets/divider.svg" width="100%" alt="" />
 
