@@ -32,11 +32,25 @@ Away from the keyboard, I spend my time on cinema and deep stories, the kind tha
 
 **What I can build for you:**
 
-- **Windows desktop apps** — Flutter and Dart for the interface, Rust and C++ for the engine room
-- **Systems and tooling** — command-line tools, file and process work, anything that needs to run lean
-- **Automation and scripts** — in Python, C#, JavaScript or TypeScript
-- **Interfaces that feel good** — real motion, readable type, layouts that don't make you hunt for the button
-- **Release pipelines** — builds, checksums and packaged installers that go out the door on their own
+- **Windows desktop apps**: Flutter and Dart for the interface, Rust and C++ for the engine room
+- **Systems and tooling**: command-line tools, file and process work, anything that needs to run lean
+- **Automation and scripts**: in Python, C#, JavaScript or TypeScript
+- **Interfaces that feel good**: real motion, readable type, layouts that don't make you hunt for the button
+- **Release pipelines**: builds, checksums and packaged installers that go out the door on their own
+
+<div align="center">
+
+### What I'm building
+
+<a href="https://github.com/miravyndev/derafsh">
+  <img src="https://raw.githubusercontent.com/miravyndev/miravyndev/main/assets/repo-derafsh.svg" width="100%" alt="miravyndev/derafsh" />
+</a>
+
+<a href="https://github.com/miravyndev/derafsh-android">
+  <img src="https://raw.githubusercontent.com/miravyndev/miravyndev/main/assets/repo-android.svg" width="100%" alt="miravyndev/derafsh-android" />
+</a>
+
+</div>
 
 If you want to talk shop about Flutter, Rust, desktop apps, or a good film, I'm easy to find. You can reach me on Telegram at [@miravyndev](https://t.me/miravyndev) or on Instagram at [@miravyndev](https://instagram.com/miravyndev).
 

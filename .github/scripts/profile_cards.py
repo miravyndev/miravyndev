@@ -2,9 +2,9 @@
 """Build the dark-theme SVG cards used by the miravyndev profile README.
 
 Everything here is drawn from scratch with the Python standard library. The
-GitHub REST API supplies the profile and language numbers, and the GraphQL API
-supplies the contribution calendar that feeds the activity chart and the streak
-card. The SVGs are written to assets/ (or OUT_DIR).
+GitHub REST API supplies the profile, project and language numbers, and the
+GraphQL API supplies the contribution calendar that feeds the activity chart
+and the streak card. The SVGs are written to assets/ (or OUT_DIR).
 """
 
 from __future__ import annotations
@@ -13,6 +13,7 @@ import html
 import json
 import os
 import sys
+import textwrap
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -76,6 +77,31 @@ FALLBACK_COLORS = [
     "#38BDF8",
     "#C084FC",
     "#2DD4BF",
+]
+
+
+PROJECTS = [
+    {
+        "file": "repo-derafsh.svg",
+        "repo": "derafsh",
+        "kicker": "DESKTOP CLIENT",
+        "blurb": (
+            "A Windows and Linux desktop proxy client that keeps five engines "
+            "behind one window. The interface is Flutter and the engine room "
+            "is Rust."
+        ),
+        "tags": ["Xray-core", "Mihomo", "sing-box", "Aether", "Psiphon"],
+    },
+    {
+        "file": "repo-android.svg",
+        "repo": "derafsh-android",
+        "kicker": "ANDROID CLIENT",
+        "blurb": (
+            "The phone edition of the client: the same Flutter interface over "
+            "a Kotlin core, wired into Android's VpnService."
+        ),
+        "tags": ["Flutter UI", "Kotlin core", "Android VpnService"],
+    },
 ]
 
 
@@ -215,6 +241,21 @@ def fetch_all():
     start = max(created, now - timedelta(days=364))
     contributions = fetch_contributions(start, now)
 
+    projects = []
+    for project in PROJECTS:
+        meta = {}
+        try:
+            meta = api(f"/repos/{LOGIN}/{project['repo']}")
+        except (urllib.error.URLError, urllib.error.HTTPError) as exc:
+            print(f"project lookup skipped for {project['repo']}: {exc}", file=sys.stderr)
+        projects.append(
+            {
+                **project,
+                "stars": int(meta.get("stargazers_count") or 0),
+                "forks": int(meta.get("forks_count") or 0),
+            }
+        )
+
     return {
         "login": LOGIN,
         "name": user.get("name") or LOGIN,
@@ -225,6 +266,7 @@ def fetch_all():
         "languages": languages,
         "commits": contributions["commits"],
         "contrib": contributions,
+        "projects": projects,
     }
 
 
@@ -573,6 +615,56 @@ def activity_svg(data) -> str:
     return svg_doc(width, height, "Contribution activity", "\n".join(parts))
 
 
+def repo_svg(project) -> str:
+    width, height = 880, 190
+    full_name = f"{LOGIN}/{project['repo']}"
+    blurb_lines = textwrap.wrap(project["blurb"], width=108)[:2]
+
+    parts = [
+        f'  <text x="30" y="38" font-size="11.5" font-weight="700" '
+        f'letter-spacing="1.8" fill="{CYAN}">{esc(project["kicker"])}</text>',
+        f'  <text x="30" y="76" font-size="26" font-weight="800" fill="{TEXT}">'
+        f"{esc(full_name)}</text>",
+    ]
+    meta_bits = []
+    stars = int(project.get("stars") or 0)
+    forks = int(project.get("forks") or 0)
+    if stars:
+        meta_bits.append(f"{stars:,} star" + ("" if stars == 1 else "s"))
+    if forks:
+        meta_bits.append(f"{forks:,} fork" + ("" if forks == 1 else "s"))
+    if meta_bits:
+        parts.append(
+            f'  <text x="{width - 30}" y="40" text-anchor="end" font-size="13" '
+            f'fill="{MUTED}">{esc("  \u00b7  ".join(meta_bits))}</text>'
+        )
+
+    y = 104
+    for line in blurb_lines:
+        parts.append(
+            f'  <text x="30" y="{y}" font-size="13.5" fill="{BODY}">'
+            f"{esc(line)}</text>"
+        )
+        y += 22
+
+    pill_x = 30
+    pill_y = 142
+    for tag in project["tags"]:
+        pill_w = 24 + len(tag) * 6.6
+        parts.append(
+            f'  <rect x="{pill_x:.1f}" y="{pill_y}" width="{pill_w:.1f}" '
+            f'height="26" rx="13" fill="{PANEL}" stroke="#30363D" '
+            'stroke-width="1"/>'
+        )
+        parts.append(
+            f'  <text x="{pill_x + pill_w / 2:.1f}" y="{pill_y + 17}" '
+            f'text-anchor="middle" font-size="12" fill="{BODY}">{esc(tag)}</text>'
+        )
+        pill_x += pill_w + 10
+
+    return svg_doc(width, height, f"{full_name} repository", "\n".join(parts))
+
+
 def divider_svg() -> str:
     return (
         '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="2" '
@@ -591,13 +683,16 @@ def divider_svg() -> str:
 
 
 def render_all(data) -> dict:
-    return {
+    cards = {
         "stats.svg": stats_svg(data),
         "streak.svg": streak_svg(data),
         "languages.svg": languages_svg(data),
         "activity.svg": activity_svg(data),
         "divider.svg": divider_svg(),
     }
+    for project in data.get("projects") or []:
+        cards[project["file"]] = repo_svg(project)
+    return cards
 
 
 def main() -> int:
