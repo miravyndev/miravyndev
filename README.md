@@ -18,15 +18,29 @@
 
 I'm a Windows developer and a gamer, and I like building things that feel finished. To me that means a fast interface, a small binary, and a config file you can read without a translator. When something feels sluggish or cluttered, I'll take it apart and rebuild it until it sits right.
 
-I write Python, Rust, C++, C#, JavaScript, TypeScript, Dart and Flutter, whichever one the problem asks for. I'm not fussy about the tool as long as the job gets done clean. Away from the keyboard, I spend my time on cinema and deep stories, the kind that hang around in your head a few days after the credits roll.
+Away from the keyboard, I spend my time on cinema and deep stories, the kind that hang around in your head a few days after the credits roll.
+
+<div align="center">
+
+### What I do
+
+<img src="https://skillicons.dev/icons?i=py,rust,cpp,cs,js,ts,dart,flutter,windows&perline=9" alt="Python, Rust, C++, C#, JavaScript, TypeScript, Dart, Flutter, Windows" />
+
+</div>
+
+**Languages I work in:** Python · Rust · C++ · C# · JavaScript · TypeScript · Dart (Flutter)
+
+**What I can build for you:**
+
+- **Windows desktop apps** — Flutter and Dart for the interface, Rust and C++ for the engine room
+- **Systems and tooling** — command-line tools, file and process work, anything that needs to run lean
+- **Automation and scripts** — in Python, C#, JavaScript or TypeScript
+- **Interfaces that feel good** — real motion, readable type, layouts that don't make you hunt for the button
+- **Release pipelines** — builds, checksums and packaged installers that go out the door on their own
 
 If you want to talk shop about Flutter, Rust, desktop apps, or a good film, I'm easy to find. You can reach me on Telegram at [@miravyndev](https://t.me/miravyndev) or on Instagram at [@miravyndev](https://instagram.com/miravyndev).
 
 <div align="center">
-
-### Stack
-
-<img src="https://skillicons.dev/icons?i=py,rust,cpp,cs,js,ts,dart,flutter,windows&perline=9" alt="Python, Rust, C++, C#, JavaScript, TypeScript, Dart, Flutter, Windows" />
 
 <img src="https://raw.githubusercontent.com/miravyndev/miravyndev/main/assets/divider.svg" width="100%" alt="" />
 
