@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="190" viewBox="0 0 880 190" role="img" aria-label="miravyndev/derafsh-android repository" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7C3AED"/>
+      <stop offset="1" stop-color="#22D3EE"/>
+    </linearGradient>
+    <linearGradient id="bars" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#22D3EE"/>
+      <stop offset="1" stop-color="#7C3AED"/>
+    </linearGradient>
+  </defs>
+  <rect x="0.5" y="0.5" width="879" height="189" rx="16" fill="#0D1117" stroke="#21262D"/>
+  <text x="30" y="38" font-size="11.5" font-weight="700" letter-spacing="1.8" fill="#22D3EE">ANDROID CLIENT</text>
+  <text x="30" y="76" font-size="26" font-weight="800" fill="#E6EDF3">miravyndev/derafsh-android</text>
+  <text x="30" y="104" font-size="13.5" fill="#C9D1D9">The phone edition of the client: the same Flutter interface over a Kotlin core, wired into Android&#x27;s</text>
+  <text x="30" y="126" font-size="13.5" fill="#C9D1D9">VpnService.</text>
+  <rect x="30.0" y="142" width="90.0" height="26" rx="13" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+  <text x="75.0" y="159" text-anchor="middle" font-size="12" fill="#C9D1D9">Flutter UI</text>
+  <rect x="130.0" y="142" width="96.6" height="26" rx="13" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+  <text x="178.3" y="159" text-anchor="middle" font-size="12" fill="#C9D1D9">Kotlin core</text>
+  <rect x="236.6" y="142" width="142.8" height="26" rx="13" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+  <text x="308.0" y="159" text-anchor="middle" font-size="12" fill="#C9D1D9">Android VpnService</text>
+</svg>
