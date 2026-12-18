@@ -234,7 +234,7 @@ def fetch_all():
     languages = {}
     for repo in repos:
         name = repo.get("name")
-        if not name or repo.get("size", 0) == 0:
+        if not name:
             continue
         try:
             langs = api(
