@@ -42,10 +42,14 @@ Away from the keyboard, I spend my time on cinema and deep stories, the kind tha
 
 ### What I'm building
 
-These are the projects taking up my days right now.
+Here's what I've been building lately, from the desktop to the phone and the Lobby line in between.
 
 <a href="https://github.com/miravyndev/derafsh">
   <img src="https://raw.githubusercontent.com/miravyndev/miravyndev/main/assets/repo-derafsh.svg" width="100%" alt="miravyndev/derafsh, a smart multi-engine proxy client for Windows and Linux" />
+</a>
+
+<a href="https://github.com/miravyndev/derafsh-android">
+  <img src="https://raw.githubusercontent.com/miravyndev/miravyndev/main/assets/repo-derafsh-android.svg" width="100%" alt="miravyndev/derafsh-android, the Android edition of Derafsh" />
 </a>
 
 <a href="https://github.com/miravyndev/lobby-ledger">
@@ -54,6 +58,10 @@ These are the projects taking up my days right now.
 
 <a href="https://github.com/miravyndev/lobby-configs">
   <img src="https://raw.githubusercontent.com/miravyndev/miravyndev/main/assets/repo-lobby-configs.svg" width="100%" alt="miravyndev/lobby-configs, The Lobby's proxy subscription" />
+</a>
+
+<a href="https://github.com/miravyndev/lobby-warp">
+  <img src="https://raw.githubusercontent.com/miravyndev/miravyndev/main/assets/repo-lobby-warp.svg" width="100%" alt="miravyndev/lobby-warp, The Lobby's own Cloudflare WARP subscription generator" />
 </a>
 
 </div>

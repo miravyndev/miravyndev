@@ -88,10 +88,22 @@ PROJECTS = [
         "blurb": (
             "A smart multi-engine proxy client for Windows and Linux: hand it "
             "any config or subscription and it picks sing-box, mihomo or "
-            "Xray-core on its own, then remembers what worked. An Android "
-            "edition is on the way."
+            "Xray-core on its own, then remembers what worked. Now archived "
+            "read-only; the v0.2.0 installers are still up."
         ),
         "tags": ["Flutter UI", "Rust core", "sing-box", "mihomo", "Xray-core"],
+    },
+    {
+        "file": "repo-derafsh-android.svg",
+        "repo": "derafsh-android",
+        "kicker": "ANDROID PROXY CLIENT",
+        "blurb": (
+            "The Android counterpart to Derafsh: imports any config or "
+            "subscription, picks sing-box, mihomo, Xray-core or its own "
+            "DNS-tunnel engine, proves the tunnel really carries traffic, and "
+            "remembers what worked. Archived read-only."
+        ),
+        "tags": ["Flutter UI", "Kotlin core", "sing-box", "mihomo", "Xray-core"],
     },
     {
         "file": "repo-lobby-ledger.svg",
@@ -115,6 +127,24 @@ PROJECTS = [
             "with country and exit IP, and refreshed every 30 minutes."
         ),
         "tags": ["Tested configs", "Country + exit IP", "Every 30 minutes"],
+    },
+    {
+        "file": "repo-lobby-warp.svg",
+        "repo": "lobby-warp",
+        "kicker": "WARP GENERATOR",
+        "blurb": (
+            "The Lobby's own WARP shop: every hour it scans Cloudflare edge "
+            "IPs, tunnel-tests each one for real, and publishes branded "
+            "sing-box and mihomo subscriptions with country flags, plus "
+            "Iran-direct streaming and a YouTube no-ads set."
+        ),
+        "tags": [
+            "Hourly scan",
+            "Cloudflare WARP",
+            "Country flags",
+            "Iran direct",
+            "YouTube no-ads",
+        ],
     },
 ]
 
