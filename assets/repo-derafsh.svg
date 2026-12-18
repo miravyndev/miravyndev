@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="190" viewBox="0 0 880 190" role="img" aria-label="miravyndev/derafsh repository" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="194" viewBox="0 0 880 194" role="img" aria-label="miravyndev/derafsh repository" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
   <defs>
     <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stop-color="#7C3AED"/>
@@ -9,19 +9,19 @@
       <stop offset="1" stop-color="#7C3AED"/>
     </linearGradient>
   </defs>
-  <rect x="0.5" y="0.5" width="879" height="189" rx="16" fill="#0D1117" stroke="#21262D"/>
-  <text x="30" y="38" font-size="11.5" font-weight="700" letter-spacing="1.8" fill="#22D3EE">DESKTOP CLIENT</text>
+  <rect x="0.5" y="0.5" width="879" height="193" rx="16" fill="#0D1117" stroke="#21262D"/>
+  <text x="30" y="38" font-size="11.5" font-weight="700" letter-spacing="1.8" fill="#22D3EE">DESKTOP PROXY CLIENT</text>
   <text x="30" y="76" font-size="26" font-weight="800" fill="#E6EDF3">miravyndev/derafsh</text>
-  <text x="30" y="104" font-size="13.5" fill="#C9D1D9">A Windows and Linux desktop proxy client that keeps five engines behind one window. The interface is Flutter</text>
-  <text x="30" y="126" font-size="13.5" fill="#C9D1D9">and the engine room is Rust.</text>
-  <rect x="30.0" y="142" width="83.4" height="26" rx="13" fill="#161B22" stroke="#30363D" stroke-width="1"/>
-  <text x="71.7" y="159" text-anchor="middle" font-size="12" fill="#C9D1D9">Xray-core</text>
-  <rect x="123.4" y="142" width="63.6" height="26" rx="13" fill="#161B22" stroke="#30363D" stroke-width="1"/>
-  <text x="155.2" y="159" text-anchor="middle" font-size="12" fill="#C9D1D9">Mihomo</text>
-  <rect x="197.0" y="142" width="76.8" height="26" rx="13" fill="#161B22" stroke="#30363D" stroke-width="1"/>
-  <text x="235.4" y="159" text-anchor="middle" font-size="12" fill="#C9D1D9">sing-box</text>
-  <rect x="283.8" y="142" width="63.6" height="26" rx="13" fill="#161B22" stroke="#30363D" stroke-width="1"/>
-  <text x="315.6" y="159" text-anchor="middle" font-size="12" fill="#C9D1D9">Aether</text>
-  <rect x="357.4" y="142" width="70.2" height="26" rx="13" fill="#161B22" stroke="#30363D" stroke-width="1"/>
-  <text x="392.5" y="159" text-anchor="middle" font-size="12" fill="#C9D1D9">Psiphon</text>
+  <text x="30" y="104" font-size="13.5" fill="#C9D1D9">A smart multi-engine proxy client for Windows and Linux: hand it any config or subscription and it picks</text>
+  <text x="30" y="126" font-size="13.5" fill="#C9D1D9">sing-box, mihomo or Xray-core on its own, then remembers what worked. An Android edition is on the way.</text>
+  <rect x="30.0" y="144" width="90.0" height="26" rx="13" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+  <text x="75.0" y="161" text-anchor="middle" font-size="12" fill="#C9D1D9">Flutter UI</text>
+  <rect x="130.0" y="144" width="83.4" height="26" rx="13" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+  <text x="171.7" y="161" text-anchor="middle" font-size="12" fill="#C9D1D9">Rust core</text>
+  <rect x="223.4" y="144" width="76.8" height="26" rx="13" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+  <text x="261.8" y="161" text-anchor="middle" font-size="12" fill="#C9D1D9">sing-box</text>
+  <rect x="310.2" y="144" width="63.6" height="26" rx="13" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+  <text x="342.0" y="161" text-anchor="middle" font-size="12" fill="#C9D1D9">mihomo</text>
+  <rect x="383.8" y="144" width="83.4" height="26" rx="13" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+  <text x="425.5" y="161" text-anchor="middle" font-size="12" fill="#C9D1D9">Xray-core</text>
 </svg>
