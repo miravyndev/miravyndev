@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="216" viewBox="0 0 880 216" role="img" aria-label="miravyndev/lobby-warp repository" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7C3AED"/>
+      <stop offset="1" stop-color="#22D3EE"/>
+    </linearGradient>
+    <linearGradient id="bars" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#22D3EE"/>
+      <stop offset="1" stop-color="#7C3AED"/>
+    </linearGradient>
+  </defs>
+  <rect x="0.5" y="0.5" width="879" height="215" rx="16" fill="#0D1117" stroke="#21262D"/>
+  <text x="30" y="38" font-size="11.5" font-weight="700" letter-spacing="1.8" fill="#22D3EE">WARP GENERATOR</text>
+  <text x="30" y="76" font-size="26" font-weight="800" fill="#E6EDF3">miravyndev/lobby-warp</text>
+  <text x="30" y="104" font-size="13.5" fill="#C9D1D9">The Lobby&#x27;s own WARP shop: every hour it scans Cloudflare edge IPs, tunnel-tests each one for real, and</text>
+  <text x="30" y="126" font-size="13.5" fill="#C9D1D9">publishes branded sing-box and mihomo subscriptions with country flags, plus Iran-direct streaming and a</text>
+  <text x="30" y="148" font-size="13.5" fill="#C9D1D9">YouTube no-ads set.</text>
+  <rect x="30.0" y="166" width="96.6" height="26" rx="13" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+  <text x="78.3" y="183" text-anchor="middle" font-size="12" fill="#C9D1D9">Hourly scan</text>
+  <rect x="136.6" y="166" width="123.0" height="26" rx="13" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+  <text x="198.1" y="183" text-anchor="middle" font-size="12" fill="#C9D1D9">Cloudflare WARP</text>
+  <rect x="269.6" y="166" width="109.8" height="26" rx="13" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+  <text x="324.5" y="183" text-anchor="middle" font-size="12" fill="#C9D1D9">Country flags</text>
+  <rect x="389.4" y="166" width="96.6" height="26" rx="13" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+  <text x="437.7" y="183" text-anchor="middle" font-size="12" fill="#C9D1D9">Iran direct</text>
+  <rect x="496.0" y="166" width="116.4" height="26" rx="13" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+  <text x="554.2" y="183" text-anchor="middle" font-size="12" fill="#C9D1D9">YouTube no-ads</text>
+</svg>
