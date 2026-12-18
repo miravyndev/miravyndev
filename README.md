@@ -44,14 +44,6 @@ Away from the keyboard, I spend my time on cinema and deep stories, the kind tha
 
 Here's what I've been building lately, from the desktop to the phone and the Lobby line in between.
 
-<a href="https://github.com/miravyndev/derafsh">
-  <img src="https://raw.githubusercontent.com/miravyndev/miravyndev/main/assets/repo-derafsh.svg" width="100%" alt="miravyndev/derafsh, a smart multi-engine proxy client for Windows and Linux" />
-</a>
-
-<a href="https://github.com/miravyndev/derafsh-android">
-  <img src="https://raw.githubusercontent.com/miravyndev/miravyndev/main/assets/repo-derafsh-android.svg" width="100%" alt="miravyndev/derafsh-android, the Android edition of Derafsh" />
-</a>
-
 <a href="https://github.com/miravyndev/lobby-ledger">
   <img src="https://raw.githubusercontent.com/miravyndev/miravyndev/main/assets/repo-lobby-ledger.svg" width="100%" alt="miravyndev/lobby-ledger, an offline bookkeeping app" />
 </a>
@@ -86,7 +78,7 @@ If you want to talk shop about Flutter, Rust, desktop apps, or a good film, I'm 
 
 ### Contribution snake
 
-<img src="https://raw.githubusercontent.com/miravyndev/miravyndev/output/snake.svg" width="100%" alt="Contribution snake" />
+<img src="https://raw.githubusercontent.com/miravyndev/miravyndev/main/assets/snake.svg" width="100%" alt="Contribution snake" />
 
 <img src="https://raw.githubusercontent.com/miravyndev/miravyndev/main/assets/divider.svg" width="100%" alt="" />
 
