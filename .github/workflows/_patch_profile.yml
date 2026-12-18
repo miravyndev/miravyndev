@@ -1,0 +1,153 @@
+name: Patch profile cards
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/_patch_profile.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: patch-profile
+  cancel-in-progress: true
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the profile repo
+        uses: actions/checkout@v4
+
+      - name: Apply the card and README updates
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+
+          NEW_PROJECTS = '''PROJECTS = [
+              {
+                  "file": "repo-derafsh.svg",
+                  "repo": "derafsh",
+                  "kicker": "DESKTOP PROXY CLIENT",
+                  "blurb": (
+                      "A smart multi-engine proxy client for Windows and Linux: hand it "
+                      "any config or subscription and it picks sing-box, mihomo or "
+                      "Xray-core on its own, then remembers what worked. Now archived "
+                      "read-only; the v0.2.0 installers are still up."
+                  ),
+                  "tags": ["Flutter UI", "Rust core", "sing-box", "mihomo", "Xray-core"],
+              },
+              {
+                  "file": "repo-derafsh-android.svg",
+                  "repo": "derafsh-android",
+                  "kicker": "ANDROID PROXY CLIENT",
+                  "blurb": (
+                      "The Android counterpart to Derafsh: imports any config or "
+                      "subscription, picks sing-box, mihomo, Xray-core or its own "
+                      "DNS-tunnel engine, proves the tunnel really carries traffic, and "
+                      "remembers what worked. Archived read-only."
+                  ),
+                  "tags": ["Flutter UI", "Kotlin core", "sing-box", "mihomo", "Xray-core"],
+              },
+              {
+                  "file": "repo-lobby-ledger.svg",
+                  "repo": "lobby-ledger",
+                  "kicker": "BOOKKEEPING APP",
+                  "blurb": (
+                      "An offline bookkeeping app under The Lobby brand, Persian first: "
+                      "Jalali calendar, toman and rial, with English, Turkish, Gregorian "
+                      "dates and the lira beside them. No account, no server, no "
+                      "telemetry."
+                  ),
+                  "tags": ["Flutter", "Offline", "Jalali calendar", "Toman", "Persian first"],
+              },
+              {
+                  "file": "repo-lobby-configs.svg",
+                  "repo": "lobby-configs",
+                  "kicker": "PROXY SUBSCRIPTION",
+                  "blurb": (
+                      "The Lobby's public subscription: free proxy configs gathered from "
+                      "Telegram channels, tested one by one for real traffic, tagged "
+                      "with country and exit IP, and refreshed every 30 minutes."
+                  ),
+                  "tags": ["Tested configs", "Country + exit IP", "Every 30 minutes"],
+              },
+              {
+                  "file": "repo-lobby-warp.svg",
+                  "repo": "lobby-warp",
+                  "kicker": "WARP GENERATOR",
+                  "blurb": (
+                      "The Lobby's own WARP shop: every hour it scans Cloudflare edge "
+                      "IPs, tunnel-tests each one for real, and publishes branded "
+                      "sing-box and mihomo subscriptions with country flags, plus "
+                      "Iran-direct streaming and a YouTube no-ads set."
+                  ),
+                  "tags": [
+                      "Hourly scan",
+                      "Cloudflare WARP",
+                      "Country flags",
+                      "Iran direct",
+                      "YouTube no-ads",
+                  ],
+              },
+          ]'''
+
+          p = Path('.github/scripts/profile_cards.py')
+          s = p.read_text()
+          start = s.index('PROJECTS = [')
+          end = s.index('\n\n\ndef esc(')
+          s = s[:start] + NEW_PROJECTS + s[end:]
+          p.write_text(s)
+
+          r = Path('README.md')
+          t = r.read_text()
+          t = t.replace(
+              "These are the projects taking up my days right now.",
+              "Here's what I've been building lately, from the desktop to the phone and the Lobby line in between.",
+              1,
+          )
+          old_configs = '''<a href="https://github.com/miravyndev/lobby-configs">
+            <img src="https://raw.githubusercontent.com/miravyndev/miravyndev/main/assets/repo-lobby-configs.svg" width="100%" alt="miravyndev/lobby-configs, The Lobby's proxy subscription" />
+          </a>
+
+          </div>'''
+          new_configs = '''<a href="https://github.com/miravyndev/lobby-configs">
+            <img src="https://raw.githubusercontent.com/miravyndev/miravyndev/main/assets/repo-lobby-configs.svg" width="100%" alt="miravyndev/lobby-configs, The Lobby's proxy subscription" />
+          </a>
+
+          <a href="https://github.com/miravyndev/lobby-warp">
+            <img src="https://raw.githubusercontent.com/miravyndev/miravyndev/main/assets/repo-lobby-warp.svg" width="100%" alt="miravyndev/lobby-warp, The Lobby's own Cloudflare WARP subscription generator" />
+          </a>
+
+          </div>'''
+          assert old_configs in t, 'lobby-configs anchor block not found'
+          t = t.replace(old_configs, new_configs, 1)
+
+          old_ledger = '''<a href="https://github.com/miravyndev/lobby-ledger">
+            <img src="https://raw.githubusercontent.com/miravyndev/miravyndev/main/assets/repo-lobby-ledger.svg" width="100%" alt="miravyndev/lobby-ledger, an offline bookkeeping app" />
+          </a>'''
+          new_android = '''<a href="https://github.com/miravyndev/derafsh-android">
+            <img src="https://raw.githubusercontent.com/miravyndev/miravyndev/main/assets/repo-derafsh-android.svg" width="100%" alt="miravyndev/derafsh-android, the Android edition of Derafsh" />
+          </a>
+
+          ''' + old_ledger
+          assert old_ledger in t, 'lobby-ledger anchor block not found'
+          t = t.replace(old_ledger, new_android, 1)
+          assert 'repo-derafsh-android.svg' in t and 'repo-lobby-warp.svg' in t
+          r.write_text(t)
+          print('patched')
+          PY
+
+      - name: Commit and push
+        run: |
+          git config user.name "Mr.Amirbey"
+          git config user.email "mr.amirabbaskananinejhad@gmail.com"
+          git rm .github/workflows/_patch_profile.yml
+          git add .github/scripts/profile_cards.py README.md
+          if git diff --cached --quiet; then
+            echo "nothing to commit"
+            exit 0
+          fi
+          git commit -m "feat: add Derafsh Android and Lobby WARP cards to the profile"
+          git push origin HEAD:main
