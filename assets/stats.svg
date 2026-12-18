@@ -13,7 +13,7 @@
   <rect x="28" y="21" width="4" height="20" rx="2" fill="url(#accent)"/>
   <text x="42" y="38" font-size="16" font-weight="700" fill="#E6EDF3" letter-spacing="0.2">GitHub stats</text>
   <line x1="28" y1="56" x2="852" y2="56" stroke="#1C2128" stroke-width="1"/>
-  <text x="131" y="112" text-anchor="middle" font-size="34" font-weight="800" fill="#22D3EE">4</text>
+  <text x="131" y="112" text-anchor="middle" font-size="34" font-weight="800" fill="#22D3EE">5</text>
   <text x="131" y="138" text-anchor="middle" font-size="13" font-weight="500" fill="#8B949E">Public repos</text>
   <line x1="234" y1="76" x2="234" y2="150" stroke="#1C2128" stroke-width="1"/>
   <text x="337" y="112" text-anchor="middle" font-size="34" font-weight="800" fill="#A78BFA">0</text>
@@ -22,6 +22,6 @@
   <text x="543" y="112" text-anchor="middle" font-size="34" font-weight="800" fill="#67E8F9">5</text>
   <text x="543" y="138" text-anchor="middle" font-size="13" font-weight="500" fill="#8B949E">Followers</text>
   <line x1="646" y1="76" x2="646" y2="150" stroke="#1C2128" stroke-width="1"/>
-  <text x="749" y="112" text-anchor="middle" font-size="34" font-weight="800" fill="#A78BFA">36</text>
+  <text x="749" y="112" text-anchor="middle" font-size="34" font-weight="800" fill="#A78BFA">105</text>
   <text x="749" y="138" text-anchor="middle" font-size="13" font-weight="500" fill="#8B949E">Commits, past year</text>
 </svg>
