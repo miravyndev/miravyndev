@@ -422,3 +422,312 @@ def stats_svg(data) -> str:
         )
     return svg_doc(width, height, f"GitHub stats for {LOGIN}", "\n".join(parts))
 
+
+def streak_svg(data) -> str:
+    width, height = 880, 196
+    contrib = data["contrib"]
+    days = contrib["days"]
+    today = contrib["end"]
+    stats = streak_stats(days, today)
+    first = days[0][0] if days else contrib["start"]
+    last = days[-1][0] if days else contrib["end"]
+
+    def plural(value: int) -> str:
+        return "day" if value == 1 else "days"
+
+    columns = [
+        (
+            f"{contrib['total']:,}",
+            "",
+            "Total contributions",
+            fmt_range(first, last, today),
+            CYAN,
+        ),
+        (
+            f"{stats['current']}",
+            plural(stats["current"]),
+            "Current streak",
+            fmt_range(*stats["current_range"], today)
+            if stats["current"]
+            else "no active streak yet",
+            VIOLET_SOFT,
+        ),
+        (
+            f"{stats['longest']}",
+            plural(stats["longest"]),
+            "Longest streak",
+            fmt_range(*stats["longest_range"], today)
+            if stats["longest"]
+            else "no streak yet",
+            CYAN_SOFT,
+        ),
+    ]
+    parts = [card_header("Contribution streak", width)]
+    col_w = 824 / 3
+    for index, (value, suffix, label, sub, color) in enumerate(columns):
+        cx = 28 + col_w * (index + 0.5)
+        if index:
+            x = 28 + col_w * index
+            parts.append(
+                f'  <line x1="{x:.0f}" y1="76" x2="{x:.0f}" y2="172" '
+                f'stroke="{LINE}" stroke-width="1"/>'
+            )
+        suffix_markup = (
+            f'<tspan dx="6" font-size="15" font-weight="600" fill="{MUTED}">'
+            f"{esc(suffix)}</tspan>"
+            if suffix
+            else ""
+        )
+        parts.append(
+            f'  <text x="{cx:.0f}" y="122" text-anchor="middle" font-size="40" '
+            f'font-weight="800" fill="{color}">{esc(value)}{suffix_markup}</text>'
+        )
+        parts.append(
+            f'  <text x="{cx:.0f}" y="148" text-anchor="middle" font-size="13" '
+            f'font-weight="500" fill="{MUTED}">{esc(label)}</text>'
+        )
+        parts.append(
+            f'  <text x="{cx:.0f}" y="170" text-anchor="middle" font-size="12" '
+            f'fill="{DIM}">{esc(sub)}</text>'
+        )
+    return svg_doc(width, height, "Contribution streak", "\n".join(parts))
+
+
+def languages_svg(data) -> str:
+    width = 880
+    languages = {
+        name: int(size)
+        for name, size in (data.get("languages") or {}).items()
+        if int(size) > 0
+    }
+    rows = []
+    total = sum(languages.values())
+    if total > 0:
+        ordered = sorted(languages.items(), key=lambda kv: kv[1], reverse=True)
+        rows = ordered[:6]
+        rest = sum(size for _, size in ordered[6:])
+        if rest > 0:
+            rows.append(("Other", rest))
+
+    if not rows:
+        height = 180
+        parts = [
+            card_header("Top languages", width),
+            f'  <text x="28" y="104" font-size="14" fill="{MUTED}">Language '
+            "stats will show up here once GitHub finishes indexing the repos."
+            "</text>",
+        ]
+        return svg_doc(width, height, "Top languages", "\n".join(parts))
+
+    row_h = 46
+    height = 56 + 16 + row_h * len(rows) + 18
+    parts = [card_header("Top languages", width)]
+    for index, (name, size) in enumerate(rows):
+        pct = size / total * 100
+        top = 72 + index * row_h
+        color = MUTED if name == "Other" else lang_color(name)
+        track_w = 824
+        fill_w = max(8.0, track_w * pct / 100.0)
+        parts.append(
+            f'  <circle cx="34" cy="{top + 12}" r="5" fill="{color}"/>'
+        )
+        parts.append(
+            f'  <text x="48" y="{top + 17}" font-size="15" font-weight="600" '
+            f'fill="{TEXT}">{esc(name)}</text>'
+        )
+        parts.append(
+            f'  <text x="{width - 28}" y="{top + 17}" text-anchor="end" '
+            f'font-size="13" fill="{MUTED}">{pct:.1f}%</text>'
+        )
+        parts.append(
+            f'  <rect x="28" y="{top + 28}" width="{track_w}" height="8" rx="4" '
+            f'fill="{PANEL}"/>'
+        )
+        parts.append(
+            f'  <rect x="28" y="{top + 28}" width="{fill_w:.1f}" height="8" '
+            f'rx="4" fill="{color}"/>'
+        )
+    return svg_doc(width, height, "Top languages", "\n".join(parts))
+
+
+def activity_svg(data) -> str:
+    width, height = 880, 300
+    contrib = data["contrib"]
+    weeks = contrib["weeks"]
+    totals = [sum(c for _, c in week) for week in weeks]
+
+    x0, x1 = 64, 852
+    y_top, y_base = 88, 244
+    chart_h = y_base - y_top
+    peak = max(totals) if totals else 0
+    scale_max = max(peak, 1)
+
+    parts = [
+        card_header(
+            "Contributions",
+            width,
+            f"{contrib['total']:,} in the past year",
+        )
+    ]
+
+    axis = [0]
+    if scale_max >= 2:
+        axis.insert(0, scale_max // 2 if scale_max % 2 == 0 else (scale_max + 1) // 2)
+    axis.insert(0, scale_max)
+    seen = set()
+    for value in axis:
+        if value in seen:
+            continue
+        seen.add(value)
+        y = y_base - (value / scale_max) * chart_h
+        parts.append(
+            f'  <line x1="{x0}" y1="{y:.1f}" x2="{x1}" y2="{y:.1f}" '
+            f'stroke="{LINE}" stroke-width="1"/>'
+        )
+        parts.append(
+            f'  <text x="{x0 - 10}" y="{y + 4:.1f}" text-anchor="end" '
+            f'font-size="11" fill="{DIM}">{value}</text>'
+        )
+
+    count = len(weeks)
+    if count:
+        slot = (x1 - x0) / count
+        bar_w = max(3.0, min(18.0, slot * 0.62))
+        last_label_month = None
+        last_label_x = -999.0
+        for index, week in enumerate(weeks):
+            value = totals[index]
+            cx = x0 + slot * (index + 0.5)
+            bx = cx - bar_w / 2
+            if value > 0:
+                bar_h = max(4.0, chart_h * (value / scale_max))
+                by = y_base - bar_h
+                radius = min(4.0, bar_w / 2)
+                parts.append(
+                    f'  <rect x="{bx:.1f}" y="{by:.1f}" width="{bar_w:.1f}" '
+                    f'height="{bar_h:.1f}" rx="{radius:.1f}" fill="url(#bars)"/>'
+                )
+            else:
+                parts.append(
+                    f'  <rect x="{bx:.1f}" y="{y_base - 2:.1f}" '
+                    f'width="{bar_w:.1f}" height="2" fill="{LINE}"/>'
+                )
+            week_start = min(d for d, _ in week)
+            if week_start.month != last_label_month and cx - last_label_x >= 42:
+                last_label_month = week_start.month
+                last_label_x = cx
+                parts.append(
+                    f'  <text x="{cx:.0f}" y="{y_base + 22}" text-anchor="middle" '
+                    f'font-size="11" fill="{DIM}">'
+                    f'{esc(week_start.strftime("%b"))}</text>'
+                )
+        parts.append(
+            f'  <line x1="{x0}" y1="{y_base}" x2="{x1}" y2="{y_base}" '
+            f'stroke="{BORDER}" stroke-width="1"/>'
+        )
+    else:
+        parts.append(
+            f'  <text x="{width / 2:.0f}" y="160" text-anchor="middle" '
+            f'font-size="14" fill="{MUTED}">No contribution days in this window '
+            "yet.</text>"
+        )
+
+    return svg_doc(width, height, "Contribution activity", "\n".join(parts))
+
+
+def repo_svg(project) -> str:
+    width = 880
+    full_name = f"{LOGIN}/{project['repo']}"
+    blurb_lines = textwrap.wrap(project["blurb"], width=108)[:3]
+    pill_y = 104 + len(blurb_lines) * 22 - 4
+    height = pill_y + 26 + 24
+
+    parts = [
+        f'  <text x="30" y="38" font-size="11.5" font-weight="700" '
+        f'letter-spacing="1.8" fill="{CYAN}">{esc(project["kicker"])}</text>',
+        f'  <text x="30" y="76" font-size="26" font-weight="800" fill="{TEXT}">'
+        f"{esc(full_name)}</text>",
+    ]
+    meta_bits = []
+    stars = int(project.get("stars") or 0)
+    forks = int(project.get("forks") or 0)
+    if stars:
+        meta_bits.append(f"{stars:,} star" + ("" if stars == 1 else "s"))
+    if forks:
+        meta_bits.append(f"{forks:,} fork" + ("" if forks == 1 else "s"))
+    if meta_bits:
+        parts.append(
+            f'  <text x="{width - 30}" y="40" text-anchor="end" font-size="13" '
+            f'fill="{MUTED}">{esc("  \u00b7  ".join(meta_bits))}</text>'
+        )
+
+    y = 104
+    for line in blurb_lines:
+        parts.append(
+            f'  <text x="30" y="{y}" font-size="13.5" fill="{BODY}">'
+            f"{esc(line)}</text>"
+        )
+        y += 22
+
+    pill_x = 30
+    for tag in project["tags"]:
+        pill_w = 24 + len(tag) * 6.6
+        parts.append(
+            f'  <rect x="{pill_x:.1f}" y="{pill_y}" width="{pill_w:.1f}" '
+            f'height="26" rx="13" fill="{PANEL}" stroke="#30363D" '
+            'stroke-width="1"/>'
+        )
+        parts.append(
+            f'  <text x="{pill_x + pill_w / 2:.1f}" y="{pill_y + 17}" '
+            f'text-anchor="middle" font-size="12" fill="{BODY}">{esc(tag)}</text>'
+        )
+        pill_x += pill_w + 10
+
+    return svg_doc(width, height, f"{full_name} repository", "\n".join(parts))
+
+
+def divider_svg() -> str:
+    return (
+        '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="2" '
+        'viewBox="0 0 1200 2" role="presentation">\n'
+        "  <defs>\n"
+        '    <linearGradient id="div" x1="0" y1="0" x2="1" y2="0">\n'
+        f'      <stop offset="0" stop-color="{VIOLET}" stop-opacity="0"/>\n'
+        f'      <stop offset="0.35" stop-color="{VIOLET}"/>\n'
+        f'      <stop offset="0.65" stop-color="{CYAN}"/>\n'
+        f'      <stop offset="1" stop-color="{CYAN}" stop-opacity="0"/>\n'
+        "    </linearGradient>\n"
+        "  </defs>\n"
+        '  <rect width="1200" height="2" fill="url(#div)"/>\n'
+        "</svg>\n"
+    )
+
+
+def render_all(data) -> dict:
+    cards = {
+        "stats.svg": stats_svg(data),
+        "streak.svg": streak_svg(data),
+        "languages.svg": languages_svg(data),
+        "activity.svg": activity_svg(data),
+        "divider.svg": divider_svg(),
+    }
+    for project in data.get("projects") or []:
+        cards[project["file"]] = repo_svg(project)
+    return cards
+
+
+def main() -> int:
+    if not TOKEN:
+        print("warning: GITHUB_TOKEN is empty, hitting the API anonymously", file=sys.stderr)
+    data = fetch_all()
+    os.makedirs(OUT_DIR, exist_ok=True)
+    for name, content in render_all(data).items():
+        path = os.path.join(OUT_DIR, name)
+        with open(path, "w", encoding="utf-8", newline="\n") as handle:
+            handle.write(content)
+        print(f"wrote {path} ({len(content)} bytes)")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
