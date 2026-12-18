@@ -84,23 +84,37 @@ PROJECTS = [
     {
         "file": "repo-derafsh.svg",
         "repo": "derafsh",
-        "kicker": "DESKTOP CLIENT",
+        "kicker": "DESKTOP PROXY CLIENT",
         "blurb": (
-            "A Windows and Linux desktop proxy client that keeps five engines "
-            "behind one window. The interface is Flutter and the engine room "
-            "is Rust."
+            "A smart multi-engine proxy client for Windows and Linux: hand it "
+            "any config or subscription and it picks sing-box, mihomo or "
+            "Xray-core on its own, then remembers what worked. An Android "
+            "edition is on the way."
         ),
-        "tags": ["Xray-core", "Mihomo", "sing-box", "Aether", "Psiphon"],
+        "tags": ["Flutter UI", "Rust core", "sing-box", "mihomo", "Xray-core"],
     },
     {
-        "file": "repo-android.svg",
-        "repo": "derafsh-android",
-        "kicker": "ANDROID CLIENT",
+        "file": "repo-lobby-ledger.svg",
+        "repo": "lobby-ledger",
+        "kicker": "BOOKKEEPING APP",
         "blurb": (
-            "The phone edition of the client: the same Flutter interface over "
-            "a Kotlin core, wired into Android's VpnService."
+            "An offline bookkeeping app under The Lobby brand, Persian first: "
+            "Jalali calendar, toman and rial, with English, Turkish, Gregorian "
+            "dates and the lira beside them. No account, no server, no "
+            "telemetry."
         ),
-        "tags": ["Flutter UI", "Kotlin core", "Android VpnService"],
+        "tags": ["Flutter", "Offline", "Jalali calendar", "Toman", "Persian first"],
+    },
+    {
+        "file": "repo-lobby-configs.svg",
+        "repo": "lobby-configs",
+        "kicker": "PROXY SUBSCRIPTION",
+        "blurb": (
+            "The Lobby's public subscription: free proxy configs gathered from "
+            "Telegram channels, tested one by one for real traffic, tagged "
+            "with country and exit IP, and refreshed every 30 minutes."
+        ),
+        "tags": ["Tested configs", "Country + exit IP", "Every 30 minutes"],
     },
 ]
 
@@ -616,9 +630,11 @@ def activity_svg(data) -> str:
 
 
 def repo_svg(project) -> str:
-    width, height = 880, 190
+    width = 880
     full_name = f"{LOGIN}/{project['repo']}"
-    blurb_lines = textwrap.wrap(project["blurb"], width=108)[:2]
+    blurb_lines = textwrap.wrap(project["blurb"], width=108)[:3]
+    pill_y = 104 + len(blurb_lines) * 22 - 4
+    height = pill_y + 26 + 24
 
     parts = [
         f'  <text x="30" y="38" font-size="11.5" font-weight="700" '
@@ -648,7 +664,6 @@ def repo_svg(project) -> str:
         y += 22
 
     pill_x = 30
-    pill_y = 142
     for tag in project["tags"]:
         pill_w = 24 + len(tag) * 6.6
         parts.append(

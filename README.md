@@ -42,12 +42,18 @@ Away from the keyboard, I spend my time on cinema and deep stories, the kind tha
 
 ### What I'm building
 
+These are the projects taking up my days right now.
+
 <a href="https://github.com/miravyndev/derafsh">
-  <img src="https://raw.githubusercontent.com/miravyndev/miravyndev/main/assets/repo-derafsh.svg" width="100%" alt="miravyndev/derafsh" />
+  <img src="https://raw.githubusercontent.com/miravyndev/miravyndev/main/assets/repo-derafsh.svg" width="100%" alt="miravyndev/derafsh, a smart multi-engine proxy client for Windows and Linux" />
 </a>
 
-<a href="https://github.com/miravyndev/derafsh-android">
-  <img src="https://raw.githubusercontent.com/miravyndev/miravyndev/main/assets/repo-android.svg" width="100%" alt="miravyndev/derafsh-android" />
+<a href="https://github.com/miravyndev/lobby-ledger">
+  <img src="https://raw.githubusercontent.com/miravyndev/miravyndev/main/assets/repo-lobby-ledger.svg" width="100%" alt="miravyndev/lobby-ledger, an offline bookkeeping app" />
+</a>
+
+<a href="https://github.com/miravyndev/lobby-configs">
+  <img src="https://raw.githubusercontent.com/miravyndev/miravyndev/main/assets/repo-lobby-configs.svg" width="100%" alt="miravyndev/lobby-configs, The Lobby's proxy subscription" />
 </a>
 
 </div>
