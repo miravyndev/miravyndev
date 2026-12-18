@@ -78,7 +78,7 @@ If you want to talk shop about Flutter, Rust, desktop apps, or a good film, I'm 
 
 ### Contribution snake
 
-<img src="https://raw.githubusercontent.com/miravyndev/miravyndev/main/assets/snake.svg" width="100%" alt="Contribution snake" />
+<img src="https://raw.githubusercontent.com/miravyndev/miravyndev/output/snake.svg" width="100%" alt="Contribution snake" />
 
 <img src="https://raw.githubusercontent.com/miravyndev/miravyndev/main/assets/divider.svg" width="100%" alt="" />
 
