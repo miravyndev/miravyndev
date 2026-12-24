@@ -19,7 +19,7 @@
   <text x="337" y="112" text-anchor="middle" font-size="34" font-weight="800" fill="#A78BFA">0</text>
   <text x="337" y="138" text-anchor="middle" font-size="13" font-weight="500" fill="#8B949E">Stars earned</text>
   <line x1="440" y1="76" x2="440" y2="150" stroke="#1C2128" stroke-width="1"/>
-  <text x="543" y="112" text-anchor="middle" font-size="34" font-weight="800" fill="#67E8F9">5</text>
+  <text x="543" y="112" text-anchor="middle" font-size="34" font-weight="800" fill="#67E8F9">3</text>
   <text x="543" y="138" text-anchor="middle" font-size="13" font-weight="500" fill="#8B949E">Followers</text>
   <line x1="646" y1="76" x2="646" y2="150" stroke="#1C2128" stroke-width="1"/>
   <text x="749" y="112" text-anchor="middle" font-size="34" font-weight="800" fill="#A78BFA">71</text>
