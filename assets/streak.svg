@@ -15,7 +15,7 @@
   <line x1="28" y1="56" x2="852" y2="56" stroke="#1C2128" stroke-width="1"/>
   <text x="165" y="122" text-anchor="middle" font-size="40" font-weight="800" fill="#22D3EE">170</text>
   <text x="165" y="148" text-anchor="middle" font-size="13" font-weight="500" fill="#8B949E">Total contributions</text>
-  <text x="165" y="170" text-anchor="middle" font-size="12" fill="#6E7681">Apr 30 – Dec 25</text>
+  <text x="165" y="170" text-anchor="middle" font-size="12" fill="#6E7681">Apr 30 – Dec 26</text>
   <line x1="303" y1="76" x2="303" y2="172" stroke="#1C2128" stroke-width="1"/>
   <text x="440" y="122" text-anchor="middle" font-size="40" font-weight="800" fill="#A78BFA">0<tspan dx="6" font-size="15" font-weight="600" fill="#8B949E">days</tspan></text>
   <text x="440" y="148" text-anchor="middle" font-size="13" font-weight="500" fill="#8B949E">Current streak</text>
